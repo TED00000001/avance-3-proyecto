@@ -1,0 +1,214 @@
+/* TUS ESTILOS CSS ORIGINALES */
+.header-banner {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    padding: 60px 20px;
+    text-align: center;
+    color: rgb(0, 0, 0);
+}
+
+.header-banner h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.categories-section {
+    padding: 60px 20px;
+    background-color: #f8fafc;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-title::before {
+    content: "";
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+    clip-path: polygon(0% 0%, 33% 0%, 33% 33%, 66% 33%, 66% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.category-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    height: 100%;
+}
+
+.category-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.category-card .card-img-top {
+    height: 300px;
+    object-fit: cover;
+}
+
+.category-card .card-body {
+    padding: 25px;
+    background-color: white;
+    border-left: 5px solid #0ea5e9;
+}
+
+.category-card .card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 10px;
+}
+
+.category-card .card-text {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.btn-custom {
+    background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+    border: none;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+    color: white;
+}
+
+.btn-custom:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+    color: white;
+}
+/* === ESTILOS DEL CARRUSEL === */
+.carrusel-principal {
+    width: 100%;
+    overflow: hidden; /* Oculta las imágenes que no están visibles */
+    position: relative;
+    max-height: 400px; /* Ajusta la altura máxima para un efecto de "página de cine" alagarda */
+    margin-bottom: 20px; /* Espacio antes de la sección de ofertas */
+}
+
+.carrusel-slides {
+    display: flex; /* Alinea las diapositivas horizontalmente */
+    width: 300%; /* Total de 3 diapositivas (100% * 3) */
+    transition: transform 0.5s ease-in-out; /* Animación de transición suave */
+}
+
+.carrusel-slide {
+    width: 100%; /* Cada diapositiva ocupa el 100% del contenedor */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carrusel-slide img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover; /* Asegura que la imagen llene el espacio sin deformarse */
+    display: block;
+}
+footer {
+    background: #0284c7;
+    color: white;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+    .header-banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    footer {
+        background: #34ca45;
+        color: black;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+}
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+    --dark-blue: #1e293b;
+}
+
+.custom-navbar {
+    background: var(--primary-gradient) !important;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--dark-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::after {
+    content: "";
+    flex-grow: 1;
+    height: 2px;
+    background: #e2e8f0;
+}
+
+.product-card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    height: 200px;
+    object-fit: cover;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.category-small {
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.category-small:hover {
+    background: #e0f2fe;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+/* Badge para Admin */
+.admin-badge {
+    background-color: #ffc107;
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-left: 15px;
+}

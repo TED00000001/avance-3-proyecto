@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tienda de Bicicletas - Bicimaster</title>
+
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+        --dark-blue: #1e293b;
+      }
+      .custom-navbar {
+        background: var(--primary-gradient) !important;
+      }
+      .carrusel-principal {
+        width: 100%;
+        height: 450px;
+        overflow: hidden;
+        background-color: #000;
+        position: relative;
+        display: block !important;
+      }
+
+      .carrusel-slides {
+        display: flex;
+        width: 300%;
+        height: 100%;
+        transition: transform 0.8s ease-in-out;
+      }
+
+      .carrusel-slide {
+        width: 33.333%;
+        flex-shrink: 0;
+      }
+
+      .carrusel-slide img {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+      }
+
+      .carrusel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(30, 41, 59, 0.7);
+        border: none;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition:
+          background 0.3s ease,
+          scale 0.2s ease;
+        z-index: 10;
+      }
+
+      .carrusel-btn:hover {
+        background: var(--primary-gradient);
+        scale: 1.1;
+      }
+
+      .carrusel-btn-prev {
+        left: 20px;
+      }
+
+      .carrusel-btn-next {
+        right: 20px;
+      }
+      .header-banner {
+        background: var(--primary-gradient);
+        padding: 60px 20px;
+        text-align: center;
+        color: white;
+      }
+      .header-banner h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin: 0;
+      }
+
+      .categories-section {
+        padding: 60px 20px;
+        background-color: #f8fafc;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 50px;
+        color: var(--dark-blue);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .section-title::before {
+        content: "";
+        width: 30px;
+        height: 30px;
+        background: var(--primary-gradient);
+        clip-path: polygon(
+          0% 0%,
+          33% 0%,
+          33% 33%,
+          66% 33%,
+          66% 0%,
+          100% 0%,
+          100% 100%,
+          0% 100%
+        );
+      }
+      .section-title::after {
+        content: "";
+        flex-grow: 1;
+        height: 2px;
+        background: #e2e8f0;
+      }
+
+      .category-card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        height: 100%;
+      }
+      .category-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+      }
+      .category-card .card-img-top {
+        height: 300px;
+        object-fit: cover;
+      }
+      .category-card .card-body {
+        padding: 25px;
+        background-color: white;
+        border-left: 5px solid #0ea5e9;
+      }
+      .category-card .card-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 10px;
+      }
+      .category-card .card-text {
+        color: #64748b;
+        font-size: 0.95rem;
+      }
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .product-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+      .product-card img {
+        height: 200px;
+        object-fit: cover;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+      }
+
+      .btn-custom {
+        background: var(--primary-gradient);
+        border: none;
+        padding: 10px 30px;
+        font-weight: 600;
+        transition: transform 0.2s ease;
+        color: white;
+        width: 100%;
+      }
+      .btn-custom:hover {
+        transform: scale(1.02);
+        filter: brightness(1.1);
+        color: white;
+      }
+
+      .category-small {
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .category-small:hover {
+        background: #e0f2fe;
+      }
+
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 5%;
+      }
+
+      footer {
+        background: #0284c7;
+        color: white;
+        padding: 16px;
+        text-align: center;
+        box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      @media (max-width: 768px) {
+        .carrusel-slide img {
+          height: 250px;
+        }
+        .header-banner h1 {
+          font-size: 1.8rem;
+        }
+        .section-title {
+          font-size: 1.5rem;
+        }
+        footer {
+          background: #34ca45;
+          color: black;
+        }
+        .carrusel-btn {
+          width: 40px;
+          height: 40px;
+          font-size: 1.2rem;
+        }
+      }
+
+      .admin-badge {
+        background-color: #ffc107;
+        color: #000;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 0.85rem;
+        margin-left: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top custom-navbar">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">
+          <i class="bi bi-gear-wide-connected me-2"></i>BICIMASTER
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navContent">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item" th:if="${session.usuarioAdmin == null}">
+              <a class="nav-link" href="#ofertas">Ofertas</a>
+            </li>
+            <li class="nav-item" th:if="${session.usuarioAdmin == null}">
+              <a class="nav-link" href="#repuestos">Repuestos</a>
+            </li>
+
+            <li class="nav-item me-3" th:if="${session.usuarioAdmin == null}">
+              <a class="nav-link position-relative" href="#carrito">
+                <i class="bi bi-cart3 fs-5"></i>
+                <span
+                  id="cartCount"
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  >0</span
+                >
+              </a>
+            </li>
+
+            <li class="nav-item" th:if="${session.usuarioAdmin != null}">
+              <a class="nav-link fw-bold text-white" href="/productos"
+                ><i class="bi bi-box-seam"></i> Inventario</a
+              >
+            </li>
+            <li class="nav-item" th:if="${session.usuarioAdmin != null}">
+              <a class="nav-link fw-bold text-white" href="/clientes"
+                ><i class="bi bi-people"></i> Clientes</a
+              >
+            </li>
+            <li class="nav-item" th:if="${session.usuarioAdmin != null}">
+              <a class="nav-link fw-bold text-white" href="/graficos"
+                ><i class="bi bi-bar-chart"></i> Gráficos</a
+              >
+            </li>
+
+            <li class="nav-item ms-2" th:if="${session.usuarioAdmin == null}">
+              <a class="btn btn-outline-light btn-sm fw-bold" href="/login"
+                >Ingreso Admin</a
+              >
+            </li>
+            <li class="nav-item ms-3" th:if="${session.usuarioAdmin != null}">
+              <span class="admin-badge"
+                ><i class="bi bi-shield-lock-fill"></i> Admin</span
+              >
+              <a class="btn btn-danger btn-sm ms-2 fw-bold" href="/logout"
+                >Cerrar Sesión</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="carrusel-principal">
+      <button class="carrusel-btn carrusel-btn-prev" id="prevBtn">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <div class="carrusel-slides">
+        <div class="carrusel-slide">
+          <img th:src="@{/carruselTienda.png}" alt="Oferta Especial" />
+        </div>
+        <div class="carrusel-slide">
+          <img th:src="@{/carrusel2.png}" alt="Bicicleta de Ruta" />
+        </div>
+        <div class="carrusel-slide">
+          <img th:src="@{/carrusel3.png}" alt="Bicicleta de Montaña" />
+        </div>
+      </div>
+
+      <button class="carrusel-btn carrusel-btn-next" id="nextBtn">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+
+    <section id="ofertas" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="section-title mb-4">OFERTAS DE LA SEMANA</h2>
+        <div
+          id="productCarousel"
+          class="carousel slide"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row g-4">
+                <div class="col-md-4">
+                  <div class="card product-card">
+                    <span class="badge bg-danger position-absolute m-3"
+                      >-20%</span
+                    >
+                    <img
+                      src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&q=60"
+                      class="card-img-top"
+                      alt="Bici"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Mtb Pro 29"</h5>
+                      <p class="text-primary fw-bold fs-5">S/ 1,450.00</p>
+                      <button class="btn btn-custom w-100">Agregar</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 d-none d-md-block">
+                  <div class="card product-card">
+                    <span class="badge bg-danger position-absolute m-3"
+                      >-5%</span
+                    >
+                    <img
+                      src="https://i5.walmartimages.com/asr/d585c7dc-9636-4934-823c-e0c3cdb4596f.fa19a463aecc93b8a0b602d143b5e9a4.jpeg"
+                      class="card-img-top"
+                      alt="Casco"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">
+                        Casco de Bicicleta - Color Negro
+                      </h5>
+                      <p class="text-primary fw-bold fs-5">S/ 37.90</p>
+                      <button class="btn btn-custom w-100">Agregar</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 d-none d-md-block">
+                  <div class="card product-card">
+                    <span class="badge bg-danger position-absolute m-3"
+                      >-22%</span
+                    >
+                    <img
+                      src="https://plazavea.vteximg.com.br/arquivos/ids/27513699-1000-1000/null.jpg"
+                      class="card-img-top"
+                      alt="Guantes"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Guantes Ciclismo</h5>
+                      <p class="text-primary fw-bold fs-5">S/ 70.00</p>
+                      <button class="btn btn-custom w-100">Agregar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row g-4">
+                <div class="col-md-4">
+                  <div class="card product-card">
+                    <span class="badge bg-danger position-absolute m-3"
+                      >-7%</span
+                    >
+                    <img
+                      src="https://www.labicicleteria.pe/cdn/shop/files/Cadena-KMC-HV-410_1024x1024@2x.png?v=1720908355"
+                      class="card-img-top"
+                      alt="Cadena"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Cadena KMC HV 410</h5>
+                      <p class="text-primary fw-bold fs-5">S/ 23.00</p>
+                      <button class="btn btn-custom w-100">Agregar</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 d-none d-md-block">
+                  <div class="card product-card">
+                    <span class="badge bg-danger position-absolute m-3"
+                      >-5%</span
+                    >
+                    <img
+                      src="https://bixci.com/wp-content/uploads/2021/11/LLNT01601-1.jpeg"
+                      class="card-img-top"
+                      alt="Llantas"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Llantas 16×2.125 CST</h5>
+                      <p class="text-primary fw-bold fs-5">S/ 32.00</p>
+                      <button class="btn btn-custom w-100">Agregar</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 d-none d-md-block">
+                  <div class="card product-card">
+                    <span class="badge bg-danger position-absolute m-3"
+                      >-15%</span
+                    >
+                    <img
+                      src="https://http2.mlstatic.com/D_NQ_NP_2X_724659-MLU72250365650_102023-F.webp"
+                      class="card-img-top"
+                      alt="Timbres"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Timbre Campana Retro</h5>
+                      <p class="text-primary fw-bold fs-5">S/ 38.00</p>
+                      <button class="btn btn-custom w-100">Agregar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#productCarousel"
+            data-bs-slide="prev"
+          >
+            <span
+              class="carousel-control-prev-icon bg-dark rounded-circle p-3"
+            ></span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#productCarousel"
+            data-bs-slide="next"
+          >
+            <span
+              class="carousel-control-next-icon bg-dark rounded-circle p-3"
+            ></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="header-banner">
+      <h1>COMPRA DESDE TU CASA CON TODA SEGURIDAD</h1>
+    </div>
+
+    <section class="categories-section">
+      <div class="container-lg">
+        <h2 class="section-title">CONOCE NUESTRAS CATEGORÍAS</h2>
+        <div class="categories-grid">
+          <div>
+            <div class="card category-card">
+              <img
+                src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&q=60"
+                alt="Bicicleta Montañera"
+                class="card-img-top"
+              />
+              <div class="card-body">
+                <h5 class="card-title">MONTAÑERAS</h5>
+                <p class="card-text">
+                  Bicicletas diseñadas para terrenos difíciles y aventuras
+                  off-road. Suspensión completa y tracción superior.
+                </p>
+                <button
+                  class="btn btn-custom btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalMontanera"
+                  style="width: auto"
+                >
+                  Ver más
+                </button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card category-card">
+              <img
+                src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=60"
+                alt="Bicicleta Urbana"
+                class="card-img-top"
+              />
+              <div class="card-body">
+                <h5 class="card-title">URBANAS</h5>
+                <p class="card-text">
+                  Cómodas y prácticas para la ciudad. Ideales para paseos
+                  diarios con estilo y comodidad garantizada.
+                </p>
+                <button
+                  class="btn btn-custom btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalUrbana"
+                  style="width: auto"
+                >
+                  Ver más
+                </button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card category-card">
+              <img
+                src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&q=60"
+                alt="Bicicleta de Ruta"
+                class="card-img-top"
+              />
+              <div class="card-body">
+                <h5 class="card-title">RUTAS</h5>
+                <p class="card-text">
+                  Ligeras y rápidas para largas distancias. Perfectas para
+                  ciclismo de velocidad y touring.
+                </p>
+                <button
+                  class="btn btn-custom btn-sm"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalRutas"
+                  style="width: auto"
+                >
+                  Ver más
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="repuestos" class="py-5">
+      <div class="container">
+        <h2 class="section-title">REPUESTOS POR CATEGORÍA</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm category-small">
+              <div class="card-body text-center py-4">
+                <i class="bi bi-disc fs-1 text-primary mb-3"></i>
+                <h6>Frenos de Disco</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm category-small">
+              <div class="card-body text-center py-4">
+                <i class="bi bi-layers-half fs-1 text-primary mb-3"></i>
+                <h6>Transmisión</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm category-small">
+              <div class="card-body text-center py-4">
+                <i class="bi bi-arrows-expand fs-1 text-primary mb-3"></i>
+                <h6>Suspensiones</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border-0 shadow-sm category-small">
+              <div class="card-body text-center py-4">
+                <i class="bi bi-wrench-adjustable fs-1 text-primary mb-3"></i>
+                <h6>Herramientas</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carrito" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="section-title">Carrito de Compras</h2>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">Artículos agregados</h5>
+                <ul id="cartItems" class="list-group list-group-flush mb-3">
+                  <li class="list-group-item text-muted">
+                    Tu carrito está vacío
+                  </li>
+                </ul>
+                <div
+                  class="d-flex justify-content-between align-items-center mt-3"
+                >
+                  <strong class="fs-4">Total:</strong>
+                  <span id="cartTotal" class="fs-4 fw-bold text-primary"
+                    >S/ 0.00</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">Método de Pago</h5>
+                <form id="paymentForm">
+                  <div class="form-check mb-2">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="paymentMethod"
+                      id="paymentQR"
+                      value="QR"
+                    />
+                    <label class="form-check-label" for="paymentQR"
+                      >Pago con QR</label
+                    >
+                  </div>
+                  <div class="form-check mb-3">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="paymentMethod"
+                      id="paymentCard"
+                      value="Tarjeta"
+                    />
+                    <label class="form-check-label" for="paymentCard"
+                      >Pago con tarjeta</label
+                    >
+                  </div>
+                  <div id="cardDetails" class="d-none">
+                    <div class="mb-3">
+                      <select class="form-select" id="cardType">
+                        <option value="">Selecciona Tipo</option>
+                        <option value="Visa">Visa</option>
+                        <option value="Mastercard">Mastercard</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <input
+                        type="text"
+                        id="cardNumber"
+                        class="form-control"
+                        placeholder="1234 5678 9012 3456"
+                      />
+                    </div>
+                    <div class="row g-3 mb-3">
+                      <div class="col-6">
+                        <input
+                          type="text"
+                          id="cardExpiry"
+                          class="form-control"
+                          placeholder="MM/AA"
+                        />
+                      </div>
+                      <div class="col-6">
+                        <input
+                          type="text"
+                          id="cardCvv"
+                          class="form-control"
+                          placeholder="123"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div id="qrPreview" class="text-center d-none mb-3">
+                    <img
+                      src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=Pago%20Bicimaster"
+                      alt="QR para pago"
+                      class="img-fluid rounded border p-2"
+                    />
+                    <p class="small text-muted mt-2">Escanea para pagar.</p>
+                  </div>
+                  <button
+                    type="button"
+                    id="checkoutBtn"
+                    class="btn btn-custom w-100 mt-2"
+                  >
+                    Finalizar compra
+                  </button>
+                  <p
+                    id="paymentMessage"
+                    class="mt-3 text-center fw-bold text-success"
+                  ></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>&copy; 2026 Bicimaster UTP - Todos los derechos reservados.</footer>
+
+    <div
+      class="modal fade"
+      id="modalMontanera"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div
+          class="modal-content"
+          style="border-radius: 15px; border: none; overflow: hidden"
+        >
+          <div
+            class="modal-header text-white"
+            style="background: var(--primary-gradient)"
+          >
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-info-circle me-2"></i>DETALLES DE CATEGORÍA:
+              MONTAÑERAS
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4">
+              <div class="col-md-5">
+                <img
+                  src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&q=60"
+                  class="img-fluid rounded shadow-sm"
+                  alt="Montañera Detalle"
+                  style="
+                    height: 100%;
+                    object-fit: cover;
+                    max-height: 280px;
+                    width: 100%;
+                  "
+                />
+              </div>
+              <div class="col-md-7">
+                <h4 class="fw-bold text-dark mb-3">
+                  Especificaciones Técnicas
+                </h4>
+                <p class="text-muted">
+                  Modelos de alta ingeniería preparados para soportar los
+                  terrenos más difíciles, senderos empinados y aventuras
+                  off-road de gran exigencia.
+                </p>
+                <hr />
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>cuadro:</strong> aluminio ultraligero reforzado.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>suspensión:</strong> delantera con bloqueo
+                    hidráulico.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>transmisión:</strong> sistemas integrados shimano
+                    de velocidades.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>frenos:</strong> discos hidráulicos potentes para
+                    descensos seguros.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>llantas:</strong> neumáticos de alta tracción (aros
+                    29" o 27.5").
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button
+              type="button"
+              class="btn btn-secondary fw-bold"
+              data-bs-dismiss="modal"
+              style="border-radius: 8px"
+            >
+              Cerrar
+            </button>
+            <a
+              href="#ofertas"
+              class="btn btn-custom fw-bold"
+              data-bs-dismiss="modal"
+              style="width: auto; border-radius: 8px"
+              >Ver Modelos</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalUrbana" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div
+          class="modal-content"
+          style="border-radius: 15px; border: none; overflow: hidden"
+        >
+          <div
+            class="modal-header text-white"
+            style="background: var(--primary-gradient)"
+          >
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-info-circle me-2"></i>DETALLES DE CATEGORÍA:
+              URBANAS
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4">
+              <div class="col-md-5">
+                <img
+                  src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=60"
+                  class="img-fluid rounded shadow-sm"
+                  alt="Urbana Detalle"
+                  style="
+                    height: 100%;
+                    object-fit: cover;
+                    max-height: 280px;
+                    width: 100%;
+                  "
+                />
+              </div>
+              <div class="col-md-7">
+                <h4 class="fw-bold text-dark mb-3">
+                  Especificaciones Técnicas
+                </h4>
+                <p class="text-muted">
+                  Modelos ergonómicos ideales para el transporte diario en la
+                  ciudad, combinando comodidad, estilo clásico y alta
+                  durabilidad urbana.
+                </p>
+                <hr />
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>cuadro:</strong> acero ligero de paseo o aluminio
+                    urbano.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>asiento:</strong> ergonómico con amortiguación de
+                    gel para mayor comodidad.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>accesorios:</strong> incluye tapabarros, parrilla
+                    trasera y canasta opcional.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>frenos:</strong> sistema de frenado v-brake
+                    eficiente y de bajo mantenimiento.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>llantas:</strong> neumáticos lisos ideales para
+                    asfalto duro (aros 26" o 700c).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button
+              type="button"
+              class="btn btn-secondary fw-bold"
+              data-bs-dismiss="modal"
+              style="border-radius: 8px"
+            >
+              Cerrar
+            </button>
+            <a
+              href="#ofertas"
+              class="btn btn-custom fw-bold"
+              data-bs-dismiss="modal"
+              style="width: auto; border-radius: 8px"
+              >Ver Modelos</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalRutas" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div
+          class="modal-content"
+          style="border-radius: 15px; border: none; overflow: hidden"
+        >
+          <div
+            class="modal-header text-white"
+            style="background: var(--primary-gradient)"
+          >
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-info-circle me-2"></i>DETALLES DE CATEGORÍA: RUTAS
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="row g-4">
+              <div class="col-md-5">
+                <img
+                  src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&q=60"
+                  class="img-fluid rounded shadow-sm"
+                  alt="Rutas Detalle"
+                  style="
+                    height: 100%;
+                    object-fit: cover;
+                    max-height: 280px;
+                    width: 100%;
+                  "
+                />
+              </div>
+              <div class="col-md-7">
+                <h4 class="fw-bold text-dark mb-3">
+                  Especificaciones Técnicas
+                </h4>
+                <p class="text-muted">
+                  Diseñadas específicamente para la velocidad en carretera y
+                  largas distancias con una estructura ultraligera y
+                  aerodinámica pro.
+                </p>
+                <hr />
+                <ul class="list-unstyled">
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>cuadro:</strong> aluminio aerodinámico o fibra de
+                    carbono de alta densidad.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>timón:</strong> drop bar clásico para múltiples
+                    posiciones de conducción.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>transmisión:</strong> platos dobles con piñones
+                    shimano claris/tiagra de carreras.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>peso:</strong> peso total optimizado inferior a los
+                    9.5 kilogramos.
+                  </li>
+                  <li class="mb-2">
+                    <i class="bi bi-check-circle-fill text-primary me-2"></i
+                    ><strong>llantas:</strong> neumáticos delgados de pista de
+                    rodado rápido (700x25c o 700x28c).
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button
+              type="button"
+              class="btn btn-secondary fw-bold"
+              data-bs-dismiss="modal"
+              style="border-radius: 8px"
+            >
+              Cerrar
+            </button>
+            <a
+              href="#ofertas"
+              class="btn btn-custom fw-bold"
+              data-bs-dismiss="modal"
+              style="width: auto; border-radius: 8px"
+              >Ver Modelos</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const contenedor = document.querySelector(".carrusel-slides");
+        const slides = document.querySelectorAll(".carrusel-slide");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        let index = 0;
+        let autoPlayTimer;
+
+        function actualizarPosicion() {
+          const desplazamiento = -index * (100 / slides.length);
+          contenedor.style.transform = `translateX(${desplazamiento}%)`;
+        }
+
+        function siguienteSlide() {
+          index = (index + 1) % slides.length;
+          actualizarPosicion();
+        }
+
+        function anteriorSlide() {
+          index = (index - 1 + slides.length) % slides.length;
+          actualizarPosicion();
+        }
+
+        function reiniciarTemporizador() {
+          clearInterval(autoPlayTimer);
+          autoPlayTimer = setInterval(siguienteSlide, 4000);
+        }
+
+        nextBtn.addEventListener("click", () => {
+          siguienteSlide();
+          reiniciarTemporizador();
+        });
+
+        prevBtn.addEventListener("click", () => {
+          anteriorSlide();
+          reiniciarTemporizador();
+        });
+
+        autoPlayTimer = setInterval(siguienteSlide, 4000);
+      });
+
+      // === LOGICA ORIGINAL DEL CARRITO CORREGIDA ===
+      const cart = [];
+      const formatPrice = (value) =>
+        value.toLocaleString("es-PE", { style: "currency", currency: "PEN" });
+
+      const updateCart = () => {
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+        const cartCount = document.getElementById("cartCount");
+        cartItems.innerHTML = "";
+        if (cart.length === 0) {
+          cartItems.innerHTML =
+            '<li class="list-group-item text-muted">Tu carrito está vacío</li>';
+          cartTotal.textContent = "S/ 0.00";
+          cartCount.textContent = "0";
+          return;
+        }
+        let total = 0;
+        cart.forEach((item) => {
+          const li = document.createElement("li");
+          li.className =
+            "list-group-item d-flex justify-content-between align-items-center";
+          li.innerHTML = `<span>${item.name}</span><span>${formatPrice(item.price)}</span>`;
+          cartItems.appendChild(li);
+          total += item.price;
+        });
+        cartTotal.textContent = formatPrice(total);
+        const count = cart.length;
+        cartCount.textContent = count.toString();
+      };
+
+      document.querySelectorAll(".product-card .btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          const cardBody = button.closest(".card-body");
+          const name = cardBody.querySelector(".card-title").textContent.trim();
+          const priceText = cardBody
+            .querySelector(".text-primary")
+            .textContent.replace(/[S\/\s,]/g, "")
+            .trim();
+          cart.push({ name, price: parseFloat(priceText) });
+          updateCart();
+          document.getElementById("paymentMessage").textContent = "";
+        });
+      });
+
+      const paymentQR = document.getElementById("paymentQR");
+      const paymentCard = document.getElementById("paymentCard");
+      const togglePaymentFields = () => {
+        document
+          .getElementById("cardDetails")
+          .classList.toggle("d-none", !paymentCard.checked);
+        document
+          .getElementById("qrPreview")
+          .classList.toggle("d-none", !paymentQR.checked);
+      };
+      paymentQR.addEventListener("change", togglePaymentFields);
+      paymentCard.addEventListener("change", togglePaymentFields);
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        const msg = document.getElementById("paymentMessage");
+        if (cart.length === 0)
+          return (msg.textContent = "Agrega productos primero.");
+        if (!document.querySelector('input[name="paymentMethod"]:checked'))
+          return (msg.textContent = "Selecciona método de pago.");
+        msg.textContent = "¡Compra finalizada con éxito! Procesando...";
+        setTimeout(() => {
+          cart.length = 0;
+          updateCart();
+          msg.textContent = "";
+          document.getElementById("paymentForm").reset();
+          togglePaymentFields();
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>

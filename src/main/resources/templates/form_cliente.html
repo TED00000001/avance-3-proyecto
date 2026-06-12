@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Cliente - Bicimaster</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+            --dark-blue: #1e293b;
+        }
+
+        .custom-navbar {
+            background: var(--primary-gradient) !important;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 2px;
+            background: #e2e8f0;
+        }
+
+        .btn-custom {
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+        }
+
+        .btn-custom:hover {
+            filter: brightness(1.1);
+            color: white;
+        }
+
+        .admin-badge {
+            background-color: #ffc107;
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-left: 15px;
+        }
+
+        footer {
+            background: #0284c7;
+            color: white;
+            padding: 16px;
+            text-align: center;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top custom-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-gear-wide-connected me-2"></i>BICIMASTER
+            </a>
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link text-white" href="/productos"><i class="bi bi-box-seam"></i>
+                            Inventario</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/clientes"><i class="bi bi-people"></i>
+                            Clientes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="/graficos"><i class="bi bi-bar-chart"></i>
+                            Gráficos</a></li>
+                    <li class="nav-item ms-3" th:if="${session.usuarioAdmin != null}">
+                        <span class="admin-badge"><i class="bi bi-shield-lock-fill"></i> Admin</span>
+                        <a class="btn btn-danger btn-sm ms-2 fw-bold" href="/logout">Cerrar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="d-flex justify-content-between align-items-center mb-4" style="max-width: 600px; margin: auto;">
+            <h2 class="section-title mb-0">NUEVO CLIENTE</h2>
+            <a href="/clientes" class="btn btn-outline-secondary btn-sm fw-bold"><i
+                    class="bi bi-arrow-left-circle me-1"></i>Regresar</a>
+        </div>
+
+        <div class="card shadow border-0"
+            style="max-width: 600px; margin: auto; border-radius: 15px; overflow: hidden;">
+            <div class="card-header bg-white py-3 border-left" style="border-left: 5px solid #0ea5e9;">
+                <h4 class="mb-0 fw-bold text-dark"><i class="bi bi-person-fill-add me-2 text-primary"></i>Alta de
+                    Cliente</h4>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form th:action="@{/clientes/guardar}" th:object="${cliente}" method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Documento Nacional de Identidad (DNI):</label>
+                        <input type="text" class="form-control" th:field="*{dni}" placeholder="Ej: 70654321" max="8" th:readonly="${cliente.dni != null}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-secondary">Nombre y Apellidos Completos:</label>
+                        <input type="text" class="form-control" th:field="*{nombreCliente}"
+                            placeholder="Ej: Juan Perez Soto" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">Teléfono Celular / Contacto:</label>
+                        <input type="text" class="form-control" th:field="*{telefono}" placeholder="Ej: 987654321"
+                            required>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-custom w-100 fw-bold"><i
+                                class="bi bi-person-check-fill me-2"></i>Registrar Cliente</button>
+                        <a href="/clientes"
+                            class="btn btn-light border w-50 fw-bold d-flex align-items-center justify-content-center">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 Bicimaster UTP - Área de Administración</footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
